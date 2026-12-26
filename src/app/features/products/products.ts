@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { PrimeIcons } from 'primeng/api';
+import { Component, computed, inject } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
+import { AdminStatsService } from '../../data-access/statistics/admin-stats.service';
 import { Icon } from '../../shared/ui/icon/icon';
 
 @Component({
@@ -11,5 +11,7 @@ import { Icon } from '../../shared/ui/icon/icon';
   templateUrl: './products.html',
 })
 export default class Products {
-  protected readonly PrimeIcons = PrimeIcons;
+  private readonly adminStatsService = inject(AdminStatsService);
+
+  protected readonly statistics = computed(() => this.adminStatsService.statistics());
 }

@@ -9,3 +9,20 @@
     color: var(--color-primary);
   }
 }
+
+.p-button.secondary-button {
+  background: white;
+  color: var(--color-slate-600);
+  border: 0.0625rem solid var(--color-slate-300);
+
+  &:not(:disabled):hover {
+    background: var(--p-button-primary-background);
+  }
+}
+
+.p-button.primary-button {
+  ui-icon i {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+}
