@@ -12,6 +12,10 @@
               [routerLink]="link.route"
             >
               {{ link.label }}
+
+              @if (link.badge) {
+                <span class="sidebar__badge">{{ link.badge }}</span>
+              }
             </a>
           </li>
         }

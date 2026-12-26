@@ -1,23 +1,23 @@
+import { AdminStatistics } from './data-access/statistics/admin-statistics.model';
 import { SidebarSection } from './shared/sidebar/sidebar.model';
 
-export const sidebarConfig: SidebarSection[] = [
+export const sidebarConfig = (statistics: AdminStatistics): SidebarSection[] => [
   {
     label: 'Shop',
     links: [
       {
         label: 'Products',
         route: 'admin/products',
-        badge: 255,
+        badge: statistics.products,
       },
       {
         label: 'Categories',
         route: 'admin/categories',
-        badge: 11,
+        badge: statistics.categories,
       },
       {
         label: 'Discount Codes',
         route: 'admin/discount-codes',
-        badge: 51,
       },
     ],
   },
@@ -27,7 +27,6 @@ export const sidebarConfig: SidebarSection[] = [
       {
         label: 'Orders',
         route: 'admin/orders',
-        badge: 5182,
       },
       {
         label: 'Reports',

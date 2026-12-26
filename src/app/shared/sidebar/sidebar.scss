@@ -27,7 +27,9 @@
   }
 
   &__link {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 0.625rem 0.75rem;
     border-radius: var(--radius-sm);
     color: var(--color-slate-700);
@@ -45,5 +47,16 @@
       background: var(--color-indigo-50);
       color: var(--color-indigo-700);
     }
+  }
+
+  &__badge {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    min-width: 1.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-surface);
+    text-align: center;
   }
 }
