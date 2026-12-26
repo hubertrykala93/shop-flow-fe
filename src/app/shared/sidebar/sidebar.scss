@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+  width: 15rem;
+}
+
+.sidebar {
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  &__label {
+    display: block;
+    padding: 1rem 0.75rem 0.375rem;
+    color: var(--color-text-muted);
+
+    &:first-child {
+      padding-top: 0.5rem;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-slate-700);
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: var(--color-indigo-50);
+      color: var(--color-indigo-700);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--color-indigo-50);
+      color: var(--color-indigo-700);
+    }
+  }
+}

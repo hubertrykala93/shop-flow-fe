@@ -1,0 +1,21 @@
+<aside class="sidebar">
+  <nav>
+    @for (section of config(); track section.label) {
+      <span class="sidebar__label text-overline">{{ section.label }}</span>
+
+      <ul class="sidebar__list">
+        @for (link of section.links; track link.route) {
+          <li>
+            <a
+              class="sidebar__link text-body-sm"
+              routerLinkActive="sidebar__link--active"
+              [routerLink]="link.route"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+</aside>
