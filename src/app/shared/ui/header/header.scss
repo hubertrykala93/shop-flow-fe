@@ -1,0 +1,49 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__start {
+    display: flex;
+    align-items: center;
+    gap: 3.75rem;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  &__image {
+    height: 2rem;
+  }
+
+  &__auth-data {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  &__initial-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-indigo-700);
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--color-indigo-50);
+    border-radius: 50%;
+  }
+
+  &__email {
+    color: var(--color-text-primary);
+  }
+}
