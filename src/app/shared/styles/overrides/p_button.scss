@@ -1,0 +1,11 @@
+.p-button.icon-button {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+
+  &:not(:disabled):hover {
+    border: none;
+    background: none;
+    color: var(--color-primary);
+  }
+}
