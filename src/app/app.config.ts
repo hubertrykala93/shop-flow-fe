@@ -4,10 +4,11 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
+import { providePrimeNG } from 'primeng/config';
 
+import { ConfirmationService } from 'primeng/api';
 import { routes } from './app.routes';
 
 const ShopFlowPreset = definePreset(Aura, {
@@ -51,5 +52,6 @@ export const appConfig: ApplicationConfig = {
         },
       },
     }),
+    ConfirmationService,
   ],
 };
