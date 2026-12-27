@@ -1,0 +1,32 @@
+<ui-control-field [errors]="errors()" [touched]="touched()" [errorSpace]="errorSpace()">
+  <label class="checkbox" [class.checkbox--disabled]="disabled()" [for]="id">
+    <p-checkbox
+      binary
+      [inputId]="id"
+      [invalid]="touched() && invalid()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [ngModel]="checked()"
+      (ngModelChange)="checked.set($event)"
+      (onBlur)="touch.emit()"
+    />
+
+    @if (label() || description()) {
+      <span class="checkbox__content">
+        @if (label()) {
+          <span class="checkbox__label text-body-sm">
+            {{ label() }}
+
+            @if (required()) {
+              <span class="checkbox__required" aria-hidden="true">*</span>
+            }
+          </span>
+        }
+
+        @if (description()) {
+          <span class="checkbox__description text-xs">{{ description() }}</span>
+        }
+      </span>
+    }
+  </label>
+</ui-control-field>

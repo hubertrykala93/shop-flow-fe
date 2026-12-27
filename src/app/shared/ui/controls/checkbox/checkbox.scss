@@ -1,0 +1,31 @@
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  &--disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__label {
+    color: var(--color-text-primary);
+  }
+
+  &__required {
+    margin-left: 0.125rem;
+    color: var(--color-danger);
+  }
+
+  &__description {
+    color: var(--color-text-secondary);
+  }
+}

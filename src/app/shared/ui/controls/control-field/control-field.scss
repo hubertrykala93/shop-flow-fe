@@ -1,0 +1,16 @@
+.control-field {
+  &__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-text-primary);
+  }
+
+  &__required {
+    color: var(--color-danger);
+  }
+
+  &__error {
+    min-height: calc(var(--font-size-xs) * var(--line-height-normal));
+    margin-top: 0.25rem;
+  }
+}

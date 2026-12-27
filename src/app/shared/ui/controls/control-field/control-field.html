@@ -1,0 +1,21 @@
+<div class="control-field">
+  @if (label()) {
+    <label class="control-field__label text-body-sm" [for]="for()">
+      {{ label() }}
+
+      @if (required()) {
+        <span class="control-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <ng-content />
+
+  @if (errorSpace()) {
+    <div class="control-field__error text-xs">
+      @if (touched() && errors().length) {
+        <ui-error [error]="errors()[0]" />
+      }
+    </div>
+  }
+</div>

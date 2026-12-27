@@ -1,0 +1,24 @@
+<ui-control-field
+  [label]="label()"
+  [for]="id"
+  [required]="required()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [errorSpace]="errorSpace()"
+>
+  <p-select
+    fluid
+    appendTo="body"
+    [inputId]="id"
+    [invalid]="touched() && invalid()"
+    [checkmark]="true"
+    [showClear]="true"
+    [options]="options()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [ngModel]="value()"
+    (ngModelChange)="value.set($event)"
+    (onBlur)="touch.emit()"
+  />
+</ui-control-field>

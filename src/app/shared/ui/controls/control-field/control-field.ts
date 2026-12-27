@@ -1,0 +1,18 @@
+import { Component, input } from '@angular/core';
+import { ValidationError } from '@angular/forms/signals';
+import { Error } from '../error/error';
+
+@Component({
+  imports: [Error],
+  selector: 'ui-control-field',
+  styleUrl: './control-field.scss',
+  templateUrl: './control-field.html',
+})
+export class ControlField {
+  public readonly label = input<string>();
+  public readonly for = input<string>();
+  public readonly errorSpace = input<boolean>(true);
+  public readonly required = input<boolean>();
+  public readonly touched = input<boolean>(false);
+  public readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);
+}

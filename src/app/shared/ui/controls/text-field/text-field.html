@@ -1,0 +1,21 @@
+<ui-control-field
+  [label]="label()"
+  [for]="id"
+  [required]="required()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [errorSpace]="errorSpace()"
+>
+  <input
+    pInputText
+    fluid
+    [id]="id"
+    [invalid]="touched() && invalid()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [value]="value()"
+    (input)="value.set($event.target.value)"
+    (blur)="touch.emit()"
+  />
+</ui-control-field>
