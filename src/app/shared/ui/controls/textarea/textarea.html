@@ -1,0 +1,23 @@
+<ui-control-field
+  [label]="label()"
+  [for]="id"
+  [required]="required()"
+  [errors]="errors()"
+  [touched]="touched()"
+  [errorSpace]="errorSpace()"
+>
+  <textarea
+    #textarea
+    pTextarea
+    fluid
+    [id]="id"
+    [value]="value()"
+    [rows]="rows()"
+    [placeholder]="placeholder()"
+    [invalid]="touched() && invalid()"
+    [disabled]="disabled()"
+    [required]="required()"
+    (input)="value.set(textarea.value)"
+    (blur)="touch.emit()"
+  ></textarea>
+</ui-control-field>

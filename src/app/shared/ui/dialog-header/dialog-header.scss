@@ -1,0 +1,18 @@
+:host {
+  display: block;
+  flex: 1;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__title {
+    color: var(--color-slate-900);
+  }
+
+  &__subtitle {
+    color: var(--color-slate-500);
+  }
+}
