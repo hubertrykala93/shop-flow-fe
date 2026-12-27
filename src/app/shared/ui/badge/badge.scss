@@ -1,9 +1,30 @@
 :host {
   display: flex;
+  white-space: nowrap;
 }
 
 .badge {
-  &--admin {
+  &--success {
+    background: var(--color-green-100);
+    color: var(--color-green-700);
+  }
+
+  &--warning {
+    background: var(--color-orange-100);
+    color: var(--color-orange-700);
+  }
+
+  &--danger {
+    background: var(--color-red-100);
+    color: var(--color-red-700);
+  }
+
+  &--neutral {
+    background: var(--color-slate-100);
+    color: var(--color-slate-600);
+  }
+
+  &--info {
     background: var(--color-indigo-50);
     color: var(--color-indigo-700);
   }

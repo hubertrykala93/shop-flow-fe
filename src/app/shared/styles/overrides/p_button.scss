@@ -8,6 +8,11 @@
     background: none;
     color: var(--color-primary);
   }
+
+  &.icon-button--danger,
+  &.icon-button--danger:not(:disabled):hover {
+    color: var(--color-danger);
+  }
 }
 
 .p-button.secondary-button {

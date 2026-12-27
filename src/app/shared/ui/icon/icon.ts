@@ -1,7 +1,5 @@
 import { Component, input } from '@angular/core';
-import { PrimeIcons } from 'primeng/api';
-
-type PrimeIcon = (typeof PrimeIcons)[Exclude<keyof typeof PrimeIcons, 'prototype'>];
+import { PrimeIcon } from './icon.model';
 
 @Component({
   imports: [],
