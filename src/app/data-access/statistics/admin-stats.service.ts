@@ -13,4 +13,8 @@ export class AdminStatsService {
   );
 
   public readonly statistics = this.statisticsResource.value;
+
+  public reloadStatistics(): void {
+    this.statisticsResource.reload();
+  }
 }

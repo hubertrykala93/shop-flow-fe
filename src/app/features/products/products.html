@@ -13,7 +13,7 @@
         <span>Export CSV</span>
       </button>
 
-      <button pButton pRipple class="primary-button">
+      <button pButton pRipple class="primary-button" (click)="isAddProductDialogOpened.set(true)">
         <ui-icon icon="pi pi-plus" />
         <span>New Product</span>
       </button>
@@ -173,3 +173,8 @@
     </ng-template>
   </p-table>
 </section>
+
+<app-add-product-dialog
+  [(visible)]="isAddProductDialogOpened"
+  (created)="productsResource.reload(); adminStatsService.reloadStatistics()"
+/>

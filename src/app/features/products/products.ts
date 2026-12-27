@@ -26,6 +26,7 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { TableAction } from '../../shared/ui/table/table-action.model';
 import { EnumToLabelPipe } from '../../shared/utils/pipes/enum-to-label-pipe';
 import { BadgeVariant } from './../../shared/ui/badge/badge.model';
+import { AddProductDialog } from './add-product-dialog/add-product-dialog';
 
 const PRODUCT_FILTER_DEFAULTS: ProductFilter = {
   search: '',
@@ -60,18 +61,19 @@ const STATUS_BADGE_VARIANTS: Record<ProductStatus, BadgeVariant> = {
     CurrencyPipe,
     Badge,
     EnumToLabelPipe,
+    AddProductDialog,
   ],
   selector: 'app-products',
   styleUrl: './products.scss',
   templateUrl: './products.html',
 })
 export default class Products {
-  private readonly adminStatsService = inject(AdminStatsService);
+  protected readonly adminStatsService = inject(AdminStatsService);
   private readonly categoryService = inject(CategoryService);
   private readonly enumsService = inject(EnumsService);
   private readonly productsService = inject(ProductsService);
 
-  private readonly productsResource = rxResource({
+  protected readonly productsResource = rxResource({
     params: () => ({ pageableData: this.pageableData(), filters: this.appliedFilters() }),
     stream: ({ params }) =>
       this.productsService.getProducts({
@@ -92,6 +94,8 @@ export default class Products {
   );
 
   protected readonly statistics = computed(() => this.adminStatsService.statistics());
+
+  protected readonly isAddProductDialogOpened = signal<boolean>(false);
 
   protected readonly selectedProducts = signal<AdminProductSummary[]>([]);
 

@@ -67,3 +67,11 @@ export interface ProductFilter {
 }
 
 export interface ProductQuery extends ProductFilter, PageableData {}
+
+export interface CreateProductRequest {
+  name: string;
+  description: string;
+  brand: string;
+  categoryId: string;
+  vatRate: VatRate;
+}
