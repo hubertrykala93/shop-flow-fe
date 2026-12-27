@@ -1,6 +1,6 @@
 <section class="products">
   <div class="products__header">
-    <div class="products__title-container">
+    <div>
       <h1 class="products__title text-heading-2">Products</h1>
 
       <span class="products__subtitle text-body-sm"
@@ -20,5 +20,156 @@
     </div>
   </div>
 
-  <div class="products__products"></div>
+  <p-table
+    dataKey="id"
+    currentPageReportTemplate="Rows: {rows}&emsp;{first}–{last} of {totalRecords}"
+    [value]="products()"
+    [rows]="pageableData().size"
+    [totalRecords]="page().totalElements"
+    [first]="pageableData().page * pageableData().size"
+    [lazy]="true"
+    [paginator]="true"
+    [rowHover]="true"
+    [showCurrentPageReport]="true"
+    [showFirstLastIcon]="false"
+    [lazyLoadOnInit]="false"
+    (onLazyLoad)="onLazyLoad($event)"
+    [(selection)]="selectedProducts"
+  >
+    <ng-template #caption>
+      <form class="products__filters" [formRoot]="form">
+        <div class="products__form">
+          <ui-text-field
+            class="products__search"
+            placeholder="Search by name or SKU..."
+            [formField]="form.search"
+            [errorSpace]="false"
+          />
+
+          <ui-select
+            class="products__filter"
+            placeholder="Select a status..."
+            [options]="statuses()"
+            [formField]="form.status"
+            [errorSpace]="false"
+          />
+
+          <ui-select
+            class="products__filter products__filter--category"
+            placeholder="Select a category..."
+            [options]="categories()"
+            [formField]="form.categoryId"
+            [errorSpace]="false"
+          />
+
+          <ui-checkbox label="Low Stock" [formField]="form.lowStock" [errorSpace]="false" />
+        </div>
+
+        <div class="products__buttons">
+          @if (hasActiveFilters()) {
+            <button pButton pRipple type="button" class="secondary-button" (click)="clearFilter()">
+              <ui-icon icon="pi pi-filter-slash" />
+              <span>Clear Filter</span>
+            </button>
+          }
+
+          <button pButton pRipple type="submit" class="primary-button">
+            <ui-icon icon="pi pi-filter" />
+            <span>Filter</span>
+          </button>
+        </div>
+      </form>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th>
+          <p-table-header-checkbox />
+        </th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Variants</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-row>
+      <tr>
+        <td>
+          <p-table-checkbox [value]="row" />
+        </td>
+        <td>
+          <div class="products__product-container">
+            <div class="products__product-image-container">
+              @if (row.imageUrl) {
+                <img
+                  class="products__product-image"
+                  loading="lazy"
+                  [alt]="`${row.name} image`"
+                  [src]="row.imageUrl"
+                />
+              } @else {
+                <ui-icon icon="pi pi-image" />
+              }
+            </div>
+
+            <div class="products__product-info">
+              <span class="products__product-name text-body-sm">{{ row.name }}</span>
+              <span class="products__product-brand text-xs">{{ row.brand }}</span>
+            </div>
+          </div>
+        </td>
+
+        <td>
+          <span class="products__product-category text-body-sm">{{ row.category.name }}</span>
+        </td>
+
+        <td>
+          <span class="text-body-sm">{{ row.variantsCount }}</span>
+        </td>
+
+        <td>
+          <span class="products__price text-body-sm">
+            @let minPrice = row.minPrice;
+            @let maxPrice = row.maxPrice;
+
+            @if (minPrice === null || maxPrice === null) {
+              —
+            } @else if (minPrice === maxPrice) {
+              {{ minPrice | currency }}
+            } @else {
+              {{ minPrice | currency }} – {{ maxPrice | currency }}
+            }
+          </span>
+        </td>
+
+        <td>
+          <ui-badge value="{{ row.stock }} pcs." [variant]="row.stockBadgeVariant" />
+        </td>
+
+        <td>
+          <ui-badge [value]="row.status | enumToLabel" [variant]="row.statusBadgeVariant" />
+        </td>
+
+        <td>
+          <div class="products__actions">
+            @for (action of actions; track action.icon) {
+              <button
+                pButton
+                pRipple
+                class="icon-button"
+                [class]="action.variant ? 'icon-button--' + action.variant : ''"
+                (click)="action.command(row)"
+              >
+                <ui-icon [icon]="action.icon" />
+              </button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
 </section>

@@ -10,12 +10,15 @@ export class EnumsService {
       url: `${this.apiUrl}/enums`,
     }),
     {
-      defaultValue: { vatRates: [], productStatuses: [] },
+      defaultValue: { vatRates: [], productStatuses: [], productStockVariants: [] },
     },
   );
 
   public readonly vatRates = computed(() => this.enumsResource.value().vatRates);
   public readonly productStatuses = computed(() => this.enumsResource.value().productStatuses);
+  public readonly productStockVariants = computed(
+    () => this.enumsResource.value().productStockVariants,
+  );
 
   private readonly apiUrl = environment.apiUrl;
 }
