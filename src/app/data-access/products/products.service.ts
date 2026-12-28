@@ -25,4 +25,16 @@ export class ProductsService {
   public updateProduct(id: string, request: CreateProductRequest): Observable<Product> {
     return this.http.put<Product>(`${this.apiUrl}/${id}`, request);
   }
+
+  public publish(id: string): Observable<Product> {
+    return this.http.post<Product>(`${this.apiUrl}/${id}/publish`, {});
+  }
+
+  public draft(id: string): Observable<Product> {
+    return this.http.post<Product>(`${this.apiUrl}/${id}/draft`, {});
+  }
+
+  public archive(id: string): Observable<Product> {
+    return this.http.post<Product>(`${this.apiUrl}/${id}/archive`, {});
+  }
 }
