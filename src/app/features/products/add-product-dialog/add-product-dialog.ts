@@ -74,16 +74,20 @@ export class AddProductDialog {
     submission: {
       action: async (field) => {
         const { vatRate, ...request } = field().value();
+
         if (vatRate === null) {
           return;
         }
 
-        this.visible.set(false);
+        try {
+          await firstValueFrom(this.productsService.createProduct({ vatRate, ...request }));
 
-        await firstValueFrom(this.productsService.createProduct({ vatRate, ...request }));
+          this.visible.set(false);
 
-        this.form().reset(DEFAULT_FORM_MODEL);
-        this.created.emit();
+          this.form().reset(DEFAULT_FORM_MODEL);
+
+          this.created.emit();
+        } catch {}
       },
     },
   });
@@ -101,7 +105,7 @@ export class AddProductDialog {
     ]),
   );
 
-  protected readonly varRateOptions = computed<SelectOption<VatRate>[]>(() =>
+  protected readonly vatRateOptions = computed<SelectOption<VatRate>[]>(() =>
     this.enumsService.vatRates().map((vatRate) => ({
       value: vatRate.value,
       label: vatRate.label,
