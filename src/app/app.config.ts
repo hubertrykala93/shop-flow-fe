@@ -9,8 +9,10 @@ import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { routes } from './app.routes';
+import { PRIMEUI_LICENSE } from './environments/primeui-license';
+import { httpErrorInterceptor } from './shared/utils/interceptors/http-error.interceptor';
 import { loadingInterceptor } from './shared/utils/interceptors/loading.interceptor';
 
 const ShopFlowPreset = definePreset(Aura, {
@@ -46,8 +48,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'USD' },
-    provideHttpClient(withInterceptors([loadingInterceptor])),
+    provideHttpClient(withInterceptors([loadingInterceptor, httpErrorInterceptor])),
     providePrimeNG({
+      license: PRIMEUI_LICENSE,
       theme: {
         preset: ShopFlowPreset,
         options: {
@@ -56,5 +59,6 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     ConfirmationService,
+    MessageService,
   ],
 };

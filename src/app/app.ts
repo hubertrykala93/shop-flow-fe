@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ConfirmDialog } from 'primeng/confirmdialog';
+import { ToastModule } from 'primeng/toast';
 import { sidebarConfig } from './app.const';
 import { AdminStatsService } from './data-access/statistics/admin-stats.service';
 import { Header } from './shared/ui/header/header';
@@ -9,7 +10,7 @@ import { Sidebar } from './shared/ui/sidebar/sidebar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Sidebar, ConfirmDialog, Loading],
+  imports: [RouterOutlet, Header, Sidebar, ConfirmDialog, Loading, ToastModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
