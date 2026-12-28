@@ -1,59 +1,56 @@
-<p-dialog
-  [style]="{ width: '798px' }"
-  [modal]="true"
-  [closable]="false"
-  [closeOnEscape]="false"
-  [(visible)]="visible"
->
-  <ng-template #header>
-    <ui-dialog-header
-      title="New Product"
-      subtitle="You can add images and variants after creating the product."
-      (closed)="close()"
+<ui-dialog-header
+  [title]="`${product() ? 'Edit' : 'New'} Product`"
+  [subtitle]="`${product() ? 'The product will be created as a draft.' : ''}`"
+  (closed)="close()"
+/>
+
+<form [formRoot]="form">
+  <div class="add-product-dialog__form">
+    <ui-text-field
+      label="Name"
+      placeholder="e.g. Sonaro Q900 Wireless Headphones"
+      [formField]="form.name"
     />
-  </ng-template>
 
-  <form [formRoot]="form">
-    <div class="add-product-dialog__form">
-      <ui-text-field
-        label="Name"
-        placeholder="e.g. Sonaro Q900 Wireless Headphones"
-        [formField]="form.name"
+    <div class="add-product-dialog__row">
+      <ui-text-field label="Brand" placeholder="e.g. Sonaro" [formField]="form.brand" />
+
+      <ui-select
+        label="Category"
+        placeholder="Select a category..."
+        [options]="categoriesOptions()"
+        [formField]="form.categoryId"
       />
 
-      <div class="add-product-dialog__row">
-        <ui-text-field label="Brand" placeholder="e.g. Sonaro" [formField]="form.brand" />
-
-        <ui-select
-          label="Category"
-          placeholder="Select a category..."
-          [options]="categoriesOptions()"
-          [formField]="form.categoryId"
-        />
-
-        <ui-select
-          label="VAT"
-          placeholder="Select a VAT rate..."
-          [options]="vatRateOptions()"
-          [formField]="form.vatRate"
-        />
-      </div>
-
-      <ui-textarea
-        label="Description"
-        placeholder="Describe key features, materials and what's in the box..."
-        [formField]="form.description"
+      <ui-select
+        label="VAT"
+        placeholder="Select a VAT rate..."
+        [options]="vatRateOptions()"
+        [formField]="form.vatRate"
       />
     </div>
 
-    <div class="add-product-dialog__buttons">
-      <button pButton pRipple class="secondary-button" type="button" (click)="close()">
-        <span>Cancel</span>
-      </button>
+    <ui-textarea
+      label="Description"
+      placeholder="Describe key features, materials and what's in the box..."
+      [formField]="form.description"
+    />
+  </div>
 
-      <button pButton pRipple class="primary-button" type="submit">
-        <span>Create Product</span>
-      </button>
-    </div>
-  </form>
-</p-dialog>
+  <ui-message severity="info" icon="pi pi-info-circle">
+    <p>
+      After creating the product, you'll go to the product edit page to add variants (SKU, price,
+      stock) and images. You can publish the product once it has at least one active variant.
+    </p>
+  </ui-message>
+
+  <div class="add-product-dialog__buttons">
+    <button pButton pRipple class="secondary-button" type="button" (click)="close()">
+      <span>Cancel</span>
+    </button>
+
+    <button pButton pRipple class="primary-button" type="submit">
+      <span>{{ product() ? 'Save Changes' : 'Create and Add Variants' }}</span>
+    </button>
+  </div>
+</form>

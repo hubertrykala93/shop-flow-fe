@@ -1,18 +1,21 @@
-import { Component, computed, inject, model, output, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required, schema } from '@angular/forms/signals';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
-import { Dialog } from 'primeng/dialog';
+import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { firstValueFrom } from 'rxjs';
 import { CategoryService } from '../../../data-access/category/category.service';
 import { EnumsService } from '../../../data-access/enums/enums.service';
-import { VatRate } from '../../../data-access/products/products.model';
+import { Product, VatRate } from '../../../data-access/products/products.model';
 import { ProductsService } from '../../../data-access/products/products.service';
 import { Select } from '../../../shared/ui/controls/select/select';
 import { SelectOption } from '../../../shared/ui/controls/select/select.model';
 import { TextField } from '../../../shared/ui/controls/text-field/text-field';
 import { Textarea } from '../../../shared/ui/controls/textarea/textarea';
 import { DialogHeader } from '../../../shared/ui/dialog-header/dialog-header';
+import { Message } from '../../../shared/ui/message/message';
+import { pick } from '../../../shared/utils/helpers/pick';
 import { ConfirmService } from '../../../shared/utils/services/confirm.service';
 
 interface AddProductFormModel {
@@ -33,7 +36,6 @@ const DEFAULT_FORM_MODEL: AddProductFormModel = {
 
 @Component({
   imports: [
-    Dialog,
     DialogHeader,
     FormRoot,
     FormField,
@@ -42,6 +44,7 @@ const DEFAULT_FORM_MODEL: AddProductFormModel = {
     Textarea,
     ButtonDirective,
     RippleModule,
+    Message,
   ],
   selector: 'app-add-product-dialog',
   styleUrl: './add-product-dialog.scss',
@@ -52,12 +55,17 @@ export class AddProductDialog {
   private readonly categoryService = inject(CategoryService);
   private readonly enumsService = inject(EnumsService);
   private readonly confirmService = inject(ConfirmService);
+  private readonly dynamicDialogRef = inject(DynamicDialogRef);
+  private readonly router = inject(Router);
+  private readonly activatedRoute = inject(ActivatedRoute);
 
-  public readonly visible = model<boolean>(false);
+  public readonly product = input<Product>();
 
-  private readonly formModel = signal<AddProductFormModel>(DEFAULT_FORM_MODEL);
-
-  protected readonly created = output<void>();
+  private readonly formModel = linkedSignal<Product | undefined, AddProductFormModel>({
+    source: this.product,
+    computation: (product) =>
+      pick(product && { ...product, categoryId: product.category.id }, DEFAULT_FORM_MODEL),
+  });
 
   private readonly schema = schema<AddProductFormModel>((path) => {
     required(path.name);
@@ -80,13 +88,21 @@ export class AddProductDialog {
         }
 
         try {
-          await firstValueFrom(this.productsService.createProduct({ vatRate, ...request }));
+          const product = this.product();
 
-          this.visible.set(false);
+          const payload = { vatRate, ...request };
 
-          this.form().reset(DEFAULT_FORM_MODEL);
+          const data = await firstValueFrom(
+            product
+              ? this.productsService.updateProduct(product.id, payload)
+              : this.productsService.createProduct(payload),
+          );
 
-          this.created.emit();
+          this.closeDialog(data);
+
+          this.router.navigate([data.id], {
+            relativeTo: this.activatedRoute,
+          });
         } catch {}
       },
     },
@@ -122,8 +138,7 @@ export class AddProductDialog {
     this.confirmService.discardChanges(() => this.closeDialog());
   }
 
-  protected closeDialog(): void {
-    this.visible.set(false);
-    this.form().reset(DEFAULT_FORM_MODEL);
+  protected closeDialog(data?: Product): void {
+    this.dynamicDialogRef.close(data ?? null);
   }
 }

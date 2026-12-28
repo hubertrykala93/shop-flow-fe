@@ -10,15 +10,19 @@ import { AdminProductSummary, CreateProductRequest, Product, ProductQuery } from
 export class ProductsService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = environment.apiUrl;
+  private readonly apiUrl = `${environment.apiUrl}/admin/products`;
 
   public getProducts(query: ProductQuery): Observable<Page<AdminProductSummary>> {
     const params = generateHttpParams(query);
 
-    return this.http.get<Page<AdminProductSummary>>(`${this.apiUrl}/admin/products`, { params });
+    return this.http.get<Page<AdminProductSummary>>(this.apiUrl, { params });
   }
 
   public createProduct(request: CreateProductRequest): Observable<Product> {
-    return this.http.post<Product>(`${this.apiUrl}/admin/products`, request);
+    return this.http.post<Product>(this.apiUrl, request);
+  }
+
+  public updateProduct(id: string, request: CreateProductRequest): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, request);
   }
 }

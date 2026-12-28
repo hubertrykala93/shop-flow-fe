@@ -3,14 +3,18 @@ import { Component, computed, inject, linkedSignal, signal } from '@angular/core
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { ButtonDirective } from 'primeng/button';
+import { DialogService } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
+import { filter, tap } from 'rxjs';
 import { CategoryService } from '../../data-access/category/category.service';
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../data-access/common/page.const';
 import { PageableData } from '../../data-access/common/page.model';
 import { EnumsService } from '../../data-access/enums/enums.service';
 import {
   AdminProductSummary,
+  Product,
   ProductFilter,
   ProductStatus,
   ProductStockVariant,
@@ -61,8 +65,9 @@ const STATUS_BADGE_VARIANTS: Record<ProductStatus, BadgeVariant> = {
     CurrencyPipe,
     Badge,
     EnumToLabelPipe,
-    AddProductDialog,
+    TooltipModule,
   ],
+  providers: [DialogService],
   selector: 'app-products',
   styleUrl: './products.scss',
   templateUrl: './products.html',
@@ -72,6 +77,7 @@ export default class Products {
   private readonly categoryService = inject(CategoryService);
   private readonly enumsService = inject(EnumsService);
   private readonly productsService = inject(ProductsService);
+  private readonly dialogService = inject(DialogService);
 
   protected readonly productsResource = rxResource({
     params: () => ({ pageableData: this.pageableData(), filters: this.appliedFilters() }),
@@ -94,8 +100,6 @@ export default class Products {
   );
 
   protected readonly statistics = computed(() => this.adminStatsService.statistics());
-
-  protected readonly isAddProductDialogOpened = signal<boolean>(false);
 
   protected readonly selectedProducts = signal<AdminProductSummary[]>([]);
 
@@ -143,11 +147,13 @@ export default class Products {
     {
       icon: 'pi pi-pencil',
       command: (row) => this.editProduct(row),
+      tooltip: 'Edit',
     },
     {
       icon: 'pi pi-trash',
       command: (row) => this.deleteProduct(row),
       variant: 'danger',
+      tooltip: 'Delete',
     },
   ];
 
@@ -168,7 +174,48 @@ export default class Products {
     this.pageableData.set({ page: first / size, size });
   }
 
-  protected editProduct(row: AdminProductSummary): void {}
+  protected addProduct(): void {
+    const dialogRef = this.dialogService.open(AddProductDialog, {
+      showHeader: false,
+      modal: true,
+      closable: false,
+      closeOnEscape: false,
+      style: { width: '49.875rem' },
+    });
 
-  protected deleteProduct(row: AdminProductSummary): void {}
+    if (dialogRef === null) {
+      return;
+    }
+
+    dialogRef.onClose
+      .pipe(
+        filter(Boolean),
+        tap(() => {
+          this.productsResource.reload();
+          this.adminStatsService.reloadStatistics();
+        }),
+      )
+      .subscribe();
+  }
+
+  protected editProduct(row: Product): void {
+    const dialogRef = this.dialogService.open(AddProductDialog, {
+      showHeader: false,
+      modal: true,
+      inputValues: {
+        product: row,
+      },
+      closable: false,
+      closeOnEscape: false,
+      style: { width: '798px' },
+    });
+
+    if (dialogRef === null) {
+      return;
+    }
+
+    dialogRef.onClose.pipe(tap(() => this.productsResource.reload())).subscribe();
+  }
+
+  protected deleteProduct(row: Product): void {}
 }
