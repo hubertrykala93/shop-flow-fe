@@ -223,8 +223,7 @@ export default class Products {
       .pipe(
         filter(Boolean),
         tap(() => {
-          this.productsResource.reload();
-          this.adminStatsService.reloadStatistics();
+          this.reload();
         }),
       )
       .subscribe();
@@ -246,7 +245,7 @@ export default class Products {
       return;
     }
 
-    dialogRef.onClose.pipe(tap(() => this.productsResource.reload())).subscribe();
+    dialogRef.onClose.pipe(tap(() => this.reload())).subscribe();
   }
 
   private deleteProduct(row: Product): void {}
@@ -256,7 +255,7 @@ export default class Products {
       .publish(row.id)
       .pipe(
         tap(() => {
-          this.productsResource.reload();
+          this.reload();
           this.toastService.notify(
             `Product ${row.name} has been published successfully.`,
             'success',
@@ -271,7 +270,7 @@ export default class Products {
       .draft(row.id)
       .pipe(
         tap(() => {
-          this.productsResource.reload();
+          this.reload();
           this.toastService.notify(
             `Product ${row.name} has been moved to draft successfully.`,
             'success',
@@ -286,7 +285,7 @@ export default class Products {
       .archive(row.id)
       .pipe(
         tap(() => {
-          this.productsResource.reload();
+          this.reload();
           this.toastService.notify(
             `Product ${row.name} has been archived successfully.`,
             'success',
@@ -294,5 +293,10 @@ export default class Products {
         }),
       )
       .subscribe();
+  }
+
+  private reload(): void {
+    this.productsResource.reload();
+    this.adminStatsService.reloadStatistics();
   }
 }
