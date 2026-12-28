@@ -6,6 +6,11 @@
     border-top-right-radius: var(--radius-lg);
   }
 
+  &.p-datatable-hoverable .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+    background: var(--color-indigo-50);
+    cursor: pointer;
+  }
+
   .p-datatable-thead > tr > th {
     background: var(--color-slate-50);
     font-size: var(--font-size-sm);

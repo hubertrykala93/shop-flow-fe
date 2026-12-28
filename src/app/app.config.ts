@@ -3,7 +3,7 @@ import {
   DEFAULT_CURRENCY_CODE,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
@@ -46,7 +46,7 @@ const ShopFlowPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'USD' },
     provideHttpClient(withInterceptors([loadingInterceptor, httpErrorInterceptor])),
     providePrimeNG({

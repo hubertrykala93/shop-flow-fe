@@ -97,7 +97,7 @@
     </ng-template>
 
     <ng-template #body let-row>
-      <tr>
+      <tr [routerLink]="['/admin/products', row.id]">
         <td>
           <p-table-checkbox [value]="row" />
         </td>

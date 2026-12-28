@@ -2,6 +2,7 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { DialogService } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
@@ -71,6 +72,7 @@ const STATUS_BADGE_VARIANTS: Record<ProductStatus, BadgeVariant> = {
     EnumToLabelPipe,
     TooltipModule,
     Menu,
+    RouterLink,
   ],
   providers: [DialogService],
   selector: 'app-products',
