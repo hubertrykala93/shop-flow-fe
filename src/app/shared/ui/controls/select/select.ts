@@ -8,7 +8,6 @@ import { SelectOption } from './select.model';
 @Component({
   imports: [PrimeNgSelect, ControlField, FormsModule],
   selector: 'ui-select',
-  styleUrl: './select.scss',
   templateUrl: './select.html',
 })
 export class Select<T> extends FormBaseDirective<T> {

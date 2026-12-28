@@ -16,7 +16,6 @@ const ERROR_MESSAGES: Record<string, (error: ValidationError) => string> = {
 };
 
 @Component({
-  imports: [],
   selector: 'ui-error',
   styleUrl: './error.scss',
   templateUrl: './error.html',

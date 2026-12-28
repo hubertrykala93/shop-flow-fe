@@ -18,7 +18,6 @@ const toMenuItem = (item: ActionMenuItem): MenuItem => ({
 @Component({
   imports: [MenuModule, ButtonDirective, RippleModule, Icon],
   selector: 'ui-menu',
-  styleUrl: './menu.scss',
   templateUrl: './menu.html',
 })
 export class Menu {
