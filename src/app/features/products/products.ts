@@ -7,7 +7,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
-import { filter, tap } from 'rxjs';
+import { EMPTY, filter, Observable, tap } from 'rxjs';
 import { CategoryService } from '../../data-access/category/category.service';
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../data-access/common/page.const';
 import { PageableData } from '../../data-access/common/page.model';
@@ -207,45 +207,33 @@ export default class Products {
   }
 
   protected addProduct(): void {
+    this.openDialog().subscribe();
+  }
+
+  protected editProduct(row: Product): void {
+    this.openDialog(row).subscribe();
+  }
+
+  private openDialog(product?: Product): Observable<Product | null> {
     const dialogRef = this.dialogService.open(AddProductDialog, {
       showHeader: false,
       modal: true,
+      inputValues: {
+        product,
+      },
       closable: false,
       closeOnEscape: false,
       style: { width: '49.875rem' },
     });
 
     if (dialogRef === null) {
-      return;
+      return EMPTY;
     }
 
-    dialogRef.onClose
-      .pipe(
-        filter(Boolean),
-        tap(() => {
-          this.reload();
-        }),
-      )
-      .subscribe();
-  }
-
-  protected editProduct(row: Product): void {
-    const dialogRef = this.dialogService.open(AddProductDialog, {
-      showHeader: false,
-      modal: true,
-      inputValues: {
-        product: row,
-      },
-      closable: false,
-      closeOnEscape: false,
-      style: { width: '798px' },
-    });
-
-    if (dialogRef === null) {
-      return;
-    }
-
-    dialogRef.onClose.pipe(tap(() => this.reload())).subscribe();
+    return dialogRef.onClose.pipe(
+      filter(Boolean),
+      tap(() => this.reload()),
+    );
   }
 
   private deleteProduct(row: Product): void {}
