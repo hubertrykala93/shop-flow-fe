@@ -2,7 +2,7 @@
 @use 'styles/reset';
 @use 'styles/layout';
 @use 'styles/typography';
-@use 'app/shared/styles/overrides/index.scss';
+@use 'app/shared/ui/styles/overrides/index.scss';
 
 body {
   font-family: 'Inter Variable', system-ui, sans-serif;

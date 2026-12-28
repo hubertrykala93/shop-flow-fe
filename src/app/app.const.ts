@@ -1,5 +1,5 @@
 import { AdminStatistics } from './data-access/statistics/admin-statistics.model';
-import { SidebarSection } from './shared/sidebar/sidebar.model';
+import { SidebarSection } from './shared/ui/sidebar/sidebar.model';
 
 export const sidebarConfig = (statistics: AdminStatistics): SidebarSection[] => [
   {

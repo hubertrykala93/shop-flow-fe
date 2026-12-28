@@ -3,8 +3,8 @@ import { RouterOutlet } from '@angular/router';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { sidebarConfig } from './app.const';
 import { AdminStatsService } from './data-access/statistics/admin-stats.service';
-import { Sidebar } from './shared/sidebar/sidebar';
 import { Header } from './shared/ui/header/header';
+import { Sidebar } from './shared/ui/sidebar/sidebar';
 
 @Component({
   selector: 'app-root',
