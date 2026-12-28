@@ -99,7 +99,7 @@
     <ng-template #body let-row>
       <tr [routerLink]="['/admin/products', row.id]">
         <td>
-          <p-table-checkbox [value]="row" />
+          <p-table-checkbox [value]="row" (click)="$event.stopPropagation()" />
         </td>
         <td>
           <div class="products__product-container">
@@ -165,13 +165,18 @@
                 [class]="action.variant ? 'icon-button--' + action.variant : ''"
                 [disabled]="action.disabled"
                 [pTooltip]="action.tooltip"
-                (click)="action.command(row)"
+                (click)="action.command(row); $event.stopPropagation()"
               >
                 <ui-icon [icon]="action.icon" />
               </button>
             }
 
-            <ui-menu [groups]="row.statusMenu" />
+            <ui-menu
+              pTooltip="Actions"
+              tooltipPosition="bottom"
+              [groups]="row.statusMenu"
+              (click)="$event.stopPropagation()"
+            />
           </div>
         </td>
       </tr>
