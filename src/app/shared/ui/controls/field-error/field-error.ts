@@ -16,11 +16,11 @@ const ERROR_MESSAGES: Record<string, (error: ValidationError) => string> = {
 };
 
 @Component({
-  selector: 'ui-error',
-  styleUrl: './error.scss',
-  templateUrl: './error.html',
+  selector: 'ui-field-error',
+  styleUrl: './field-error.scss',
+  templateUrl: './field-error.html',
 })
-export class Error {
+export class FieldError {
   public readonly error = input.required<ValidationError.WithOptionalFieldTree>();
 
   protected readonly message = computed(() => {

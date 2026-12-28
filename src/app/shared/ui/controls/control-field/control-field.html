@@ -14,7 +14,7 @@
   @if (errorSpace()) {
     <div class="control-field__error text-xs">
       @if (touched() && errors().length) {
-        <ui-error [error]="errors()[0]" />
+        <ui-field-error [error]="errors()[0]" />
       }
     </div>
   }

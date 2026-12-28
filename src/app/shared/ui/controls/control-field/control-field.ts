@@ -1,9 +1,9 @@
 import { Component, input } from '@angular/core';
 import { ValidationError } from '@angular/forms/signals';
-import { Error } from '../error/error';
+import { FieldError } from '../field-error/field-error';
 
 @Component({
-  imports: [Error],
+  imports: [FieldError],
   selector: 'ui-control-field',
   styleUrl: './control-field.scss',
   templateUrl: './control-field.html',
