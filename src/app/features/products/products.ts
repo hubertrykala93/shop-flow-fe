@@ -31,6 +31,7 @@ import { Menu } from '../../shared/ui/menu/menu';
 import { ActionMenuGroup } from '../../shared/ui/menu/menu.model';
 import { TableAction } from '../../shared/ui/table/table-action.model';
 import { EnumToLabelPipe } from '../../shared/utils/pipes/enum-to-label-pipe';
+import { ConfirmService } from '../../shared/utils/services/confirm.service';
 import { ToastService } from '../../shared/utils/services/toast.service';
 import { BadgeVariant } from './../../shared/ui/badge/badge.model';
 import { AddProductDialog } from './add-product-dialog/add-product-dialog';
@@ -83,6 +84,7 @@ export default class Products {
   private readonly productsService = inject(ProductsService);
   private readonly dialogService = inject(DialogService);
   private readonly toastService = inject(ToastService);
+  private readonly confirmService = inject(ConfirmService);
 
   protected readonly productsResource = rxResource({
     params: () => ({ pageableData: this.pageableData(), filters: this.appliedFilters() }),
@@ -128,6 +130,20 @@ export default class Products {
           ],
         },
       ] satisfies ActionMenuGroup[],
+      actions: [
+        {
+          icon: 'pi pi-pencil',
+          command: (row) => this.editProduct(row),
+          tooltip: 'Edit',
+        },
+        {
+          icon: 'pi pi-trash',
+          command: (row) => this.deleteProduct(row),
+          variant: 'danger',
+          tooltip: 'Delete',
+          disabled: product.status !== ProductStatus.DRAFT,
+        },
+      ] satisfies TableAction<AdminProductSummary>[],
     })),
   );
 
@@ -174,20 +190,6 @@ export default class Products {
       })),
     ]),
   );
-
-  protected readonly actions: TableAction<AdminProductSummary>[] = [
-    {
-      icon: 'pi pi-pencil',
-      command: (row) => this.editProduct(row),
-      tooltip: 'Edit',
-    },
-    {
-      icon: 'pi pi-trash',
-      command: (row) => this.deleteProduct(row),
-      variant: 'danger',
-      tooltip: 'Delete',
-    },
-  ];
 
   private filter(): void {
     this.appliedFilters.set(this.form().value());
@@ -236,7 +238,22 @@ export default class Products {
     );
   }
 
-  private deleteProduct(row: Product): void {}
+  private deleteProduct(row: Product): void {
+    this.confirmService.deleteProduct(row.name, () => {
+      this.productsService
+        .delete(row.id)
+        .pipe(
+          tap(() => {
+            this.reload();
+            this.toastService.notify(
+              `Product ${row.name} has been successfully deleted.`,
+              'success',
+            );
+          }),
+        )
+        .subscribe();
+    });
+  }
 
   private publishProduct(row: Product): void {
     this.productsService
@@ -269,18 +286,20 @@ export default class Products {
   }
 
   private archiveProduct(row: Product): void {
-    this.productsService
-      .archive(row.id)
-      .pipe(
-        tap(() => {
-          this.reload();
-          this.toastService.notify(
-            `Product ${row.name} has been archived successfully.`,
-            'success',
-          );
-        }),
-      )
-      .subscribe();
+    this.confirmService.archiveProduct(row.name, () => {
+      this.productsService
+        .archive(row.id)
+        .pipe(
+          tap(() => {
+            this.reload();
+            this.toastService.notify(
+              `Product ${row.name} has been archived successfully.`,
+              'success',
+            );
+          }),
+        )
+        .subscribe();
+    });
   }
 
   private reload(): void {

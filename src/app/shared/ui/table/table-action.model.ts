@@ -5,6 +5,6 @@ export interface TableAction<T> {
   icon: PrimeIcon;
   command: (row: T) => void;
   variant?: BadgeVariant;
-  disabled?: boolean;
   tooltip: string;
+  disabled?: boolean;
 }

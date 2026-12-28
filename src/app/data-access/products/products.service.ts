@@ -26,6 +26,10 @@ export class ProductsService {
     return this.http.put<Product>(`${this.apiUrl}/${id}`, request);
   }
 
+  public delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
   public publish(id: string): Observable<Product> {
     return this.http.post<Product>(`${this.apiUrl}/${id}/publish`, {});
   }

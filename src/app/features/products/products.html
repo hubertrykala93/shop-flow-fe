@@ -156,13 +156,14 @@
 
         <td>
           <div class="products__actions">
-            @for (action of actions; track action.icon) {
+            @for (action of row.actions; track action.icon) {
               <button
                 pButton
                 pRipple
                 class="icon-button"
                 tooltipPosition="bottom"
                 [class]="action.variant ? 'icon-button--' + action.variant : ''"
+                [disabled]="action.disabled"
                 [pTooltip]="action.tooltip"
                 (click)="action.command(row)"
               >
