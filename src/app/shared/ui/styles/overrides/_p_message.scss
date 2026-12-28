@@ -1,0 +1,36 @@
+.p-message {
+  &.p-message-info {
+    background: var(--color-indigo-50);
+    outline-color: var(--color-indigo-100);
+    color: var(--color-indigo-700);
+  }
+
+  &.p-message-success {
+    background: var(--color-green-50);
+    outline-color: var(--color-green-100);
+    color: var(--color-green-700);
+  }
+
+  &.p-message-warn {
+    background: var(--color-amber-50);
+    outline-color: var(--color-orange-100);
+    color: var(--color-orange-700);
+  }
+
+  &.p-message-error {
+    background: var(--color-red-50);
+    outline-color: var(--color-red-100);
+    color: var(--color-red-700);
+  }
+
+  &.p-message-secondary {
+    background: var(--color-slate-100);
+    outline-color: var(--color-slate-200);
+    color: var(--color-slate-600);
+  }
+
+  .p-message-text {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+  }
+}

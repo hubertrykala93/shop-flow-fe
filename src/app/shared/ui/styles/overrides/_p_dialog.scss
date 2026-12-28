@@ -1,0 +1,3 @@
+.p-dialog:not(:has(.p-dialog-header)) .p-dialog-content {
+  padding-top: var(--p-overlay-modal-padding);
+}
