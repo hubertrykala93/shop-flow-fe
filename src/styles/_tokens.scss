@@ -38,6 +38,7 @@
   --color-primary: var(--color-indigo-600);
   --color-background: var(--color-slate-100);
   --color-surface: #ffffff;
+  --color-overlay: color-mix(in srgb, var(--color-surface) 60%, transparent);
   --color-border: var(--color-slate-200);
   --color-text-primary: var(--color-slate-900);
   --color-text-secondary: var(--color-slate-600);

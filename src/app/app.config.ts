@@ -8,8 +8,10 @@ import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ConfirmationService } from 'primeng/api';
 import { routes } from './app.routes';
+import { loadingInterceptor } from './shared/utils/interceptors/loading.interceptor';
 
 const ShopFlowPreset = definePreset(Aura, {
   semantic: {
@@ -44,6 +46,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'USD' },
+    provideHttpClient(withInterceptors([loadingInterceptor])),
     providePrimeNG({
       theme: {
         preset: ShopFlowPreset,
