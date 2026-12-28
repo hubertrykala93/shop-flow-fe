@@ -1,8 +1,16 @@
 <ui-dialog-header
+  [icon]="product() ? 'pi pi-pencil' : 'pi pi-box'"
   [title]="`${product() ? 'Edit' : 'New'} Product`"
-  [subtitle]="`${product() ? 'The product will be created as a draft.' : ''}`"
-  (closed)="close()"
-/>
+  [subtitle]="subtitle()"
+  (closeRequested)="close()"
+>
+  @if (product(); as product) {
+    <ui-badge
+      [value]="product.status | enumToLabel"
+      [variant]="statusBadgeVariants[product.status]"
+    />
+  }
+</ui-dialog-header>
 
 <form [formRoot]="form">
   <div class="add-product-dialog__form">

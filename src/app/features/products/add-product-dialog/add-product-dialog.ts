@@ -13,6 +13,7 @@ import {
   VatRate,
 } from '../../../data-access/products/products.model';
 import { ProductsService } from '../../../data-access/products/products.service';
+import { Badge } from '../../../shared/ui/badge/badge';
 import { Select } from '../../../shared/ui/controls/select/select';
 import { SelectOption } from '../../../shared/ui/controls/select/select.model';
 import { TextField } from '../../../shared/ui/controls/text-field/text-field';
@@ -21,7 +22,9 @@ import { DialogHeader } from '../../../shared/ui/dialog-header/dialog-header';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Message } from '../../../shared/ui/message/message';
 import { pick } from '../../../shared/utils/helpers/pick';
+import { EnumToLabelPipe } from '../../../shared/utils/pipes/enum-to-label-pipe';
 import { ConfirmService } from '../../../shared/utils/services/confirm.service';
+import { STATUS_BADGE_VARIANTS } from '../products.const';
 
 interface AddProductFormModel {
   name: string;
@@ -52,6 +55,8 @@ const DEFAULT_FORM_MODEL: AddProductFormModel = {
     Message,
     RouterLink,
     Icon,
+    Badge,
+    EnumToLabelPipe,
   ],
   selector: 'app-add-product-dialog',
   styleUrl: './add-product-dialog.scss',
@@ -62,11 +67,18 @@ export class AddProductDialog {
   private readonly categoryService = inject(CategoryService);
   private readonly enumsService = inject(EnumsService);
   private readonly confirmService = inject(ConfirmService);
-  private readonly dynamicDialogRef = inject(DynamicDialogRef);
+  private readonly dialogRef = inject(DynamicDialogRef);
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
 
   public readonly product = input<Product>();
+
+  protected readonly statusBadgeVariants = STATUS_BADGE_VARIANTS;
+
+  protected readonly subtitle = computed(() => {
+    const product = this.product();
+    return product ? product.name : 'The product will be created as a draft.';
+  });
 
   private readonly formModel = linkedSignal<Product | undefined, AddProductFormModel>({
     source: this.product,
@@ -146,6 +158,6 @@ export class AddProductDialog {
   }
 
   protected closeDialog(data?: Product): void {
-    this.dynamicDialogRef.close(data ?? null);
+    this.dialogRef.close(data ?? null);
   }
 }

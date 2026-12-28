@@ -1,10 +1,24 @@
 <div class="dialog-header">
-  <div>
-    <h1 class="dialog-header__title text-body-lg font-bold">{{ title() }}</h1>
-    <p class="dialog-header__subtitle text-caption font-regular">{{ subtitle() }}</p>
+  <div class="dialog-header__meta">
+    <div
+      class="dialog-header__icon-container"
+      [class]="'dialog-header__icon-container--' + variant()"
+    >
+      <ui-icon class="dialog-header__icon" [icon]="icon()" />
+    </div>
+    <div>
+      <h2 class="dialog-header__title text-body-lg font-bold">{{ title() }}</h2>
+
+      <div class="dialog-header__subtitle-container">
+        @if (subtitle()) {
+          <p class="dialog-header__subtitle text-caption font-regular">{{ subtitle() }}</p>
+        }
+        <ng-content />
+      </div>
+    </div>
   </div>
 
-  <button pButton pRipple class="icon-button" (click)="closed.emit()">
+  <button pButton pRipple class="icon-button" (click)="closeRequested.emit()">
     <ui-icon icon="pi pi-times" />
   </button>
 </div>

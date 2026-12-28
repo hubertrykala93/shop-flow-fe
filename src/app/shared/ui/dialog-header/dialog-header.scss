@@ -9,8 +9,64 @@
   align-items: center;
   justify-content: space-between;
 
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  &__icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--icon-background);
+    border: 0.0625rem solid var(--icon-border);
+    border-radius: var(--radius-lg);
+
+    ui-icon {
+      color: var(--icon-color);
+    }
+
+    &--info {
+      --icon-background: var(--color-indigo-50);
+      --icon-border: var(--color-indigo-100);
+      --icon-color: var(--color-primary);
+    }
+
+    &--success {
+      --icon-background: var(--color-green-50);
+      --icon-border: var(--color-green-100);
+      --icon-color: var(--color-green-700);
+    }
+
+    &--warning {
+      --icon-background: var(--color-amber-50);
+      --icon-border: var(--color-orange-100);
+      --icon-color: var(--color-orange-700);
+    }
+
+    &--danger {
+      --icon-background: var(--color-red-50);
+      --icon-border: var(--color-red-100);
+      --icon-color: var(--color-red-700);
+    }
+
+    &--neutral {
+      --icon-background: var(--color-slate-100);
+      --icon-border: var(--color-slate-200);
+      --icon-color: var(--color-slate-600);
+    }
+  }
+
   &__title {
     color: var(--color-slate-900);
+  }
+
+  &__subtitle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   &__subtitle {
