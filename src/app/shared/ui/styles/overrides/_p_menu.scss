@@ -1,0 +1,28 @@
+.p-menu .p-menu-item {
+  &.menu-item--success {
+    --menu-item-variant-color: var(--color-green-700);
+  }
+
+  &.menu-item--warning {
+    --menu-item-variant-color: var(--color-orange-700);
+  }
+
+  &.menu-item--danger {
+    --menu-item-variant-color: var(--color-red-700);
+  }
+
+  &.menu-item--info {
+    --menu-item-variant-color: var(--color-indigo-700);
+  }
+
+  &.menu-item--neutral {
+    --menu-item-variant-color: var(--color-slate-600);
+  }
+
+  &[class*='menu-item--'] {
+    .p-menu-item-label,
+    .p-menu-item-icon {
+      color: var(--menu-item-variant-color);
+    }
+  }
+}

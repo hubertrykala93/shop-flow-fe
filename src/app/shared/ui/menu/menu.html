@@ -1,0 +1,12 @@
+<button
+  pButton
+  pRipple
+  type="button"
+  class="icon-button"
+  [attr.aria-label]="ariaLabel()"
+  (click)="menu.toggle($event)"
+>
+  <ui-icon [icon]="icon()" />
+</button>
+
+<p-menu #menu appendTo="body" [model]="items()" [popup]="true" />
