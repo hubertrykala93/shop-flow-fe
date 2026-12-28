@@ -29,6 +29,7 @@ import { TextField } from '../../shared/ui/controls/text-field/text-field';
 import { Icon } from '../../shared/ui/icon/icon';
 import { Menu } from '../../shared/ui/menu/menu';
 import { ActionMenuGroup } from '../../shared/ui/menu/menu.model';
+import { PageHeader } from '../../shared/ui/page-header/page-header';
 import { TableAction } from '../../shared/ui/table/table-action.model';
 import { DEFAULT_DIALOG_CONFIG } from '../../shared/utils/constants/dialog.const';
 import { EnumToLabelPipe } from '../../shared/utils/pipes/enum-to-label-pipe';
@@ -70,6 +71,7 @@ const STOCK_BADGE_VARIANTS: Record<ProductStockVariant, BadgeVariant> = {
     TooltipModule,
     Menu,
     RouterLink,
+    PageHeader,
   ],
   providers: [DialogService],
   selector: 'app-products',

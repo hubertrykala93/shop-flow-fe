@@ -1,14 +1,9 @@
 <section class="products">
-  <div class="products__header">
-    <div>
-      <h1 class="products__title text-heading-2">Products</h1>
-
-      <span class="products__subtitle text-body-sm"
-        >{{ statistics().products }} products · {{ statistics().lowStockProducts }} low stock</span
-      >
-    </div>
-
-    <div class="products__buttons">
+  <ui-page-header
+    title="Products"
+    [subtitle]="`${statistics().products} products · ${statistics().lowStockProducts} low stock`"
+  >
+    <ng-container actions>
       <button pButton pRipple class="secondary-button">
         <span>Export CSV</span>
       </button>
@@ -17,8 +12,8 @@
         <ui-icon icon="pi pi-plus" />
         <span>New Product</span>
       </button>
-    </div>
-  </div>
+    </ng-container>
+  </ui-page-header>
 
   <p-table
     dataKey="id"

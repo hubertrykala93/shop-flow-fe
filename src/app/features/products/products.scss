@@ -1,11 +1,4 @@
 .products {
-  &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1.5rem;
-  }
-
   &__filters {
     display: flex;
     align-items: center;
@@ -17,20 +10,6 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-  }
-
-  &__title {
-    color: var(--color-slate-900);
-    margin-bottom: 0.25rem;
-  }
-
-  &__subtitle {
-    color: var(--color-slate-500);
-  }
-
-  &__filters-form {
-    flex: 1;
-    min-width: 0;
   }
 
   &__form {
@@ -108,9 +87,5 @@
     ::ng-deep ui-icon i {
       font-size: 1rem;
     }
-  }
-
-  &__delete-icon {
-    color: var(--color-danger);
   }
 }

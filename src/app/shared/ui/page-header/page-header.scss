@@ -1,0 +1,21 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+
+  &__title {
+    color: var(--color-slate-900);
+    margin-bottom: 0.25rem;
+  }
+
+  &__subtitle {
+    color: var(--color-slate-500);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
