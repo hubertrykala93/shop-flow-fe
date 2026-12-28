@@ -1,19 +1,24 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required, schema } from '@angular/forms/signals';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { firstValueFrom } from 'rxjs';
 import { CategoryService } from '../../../data-access/category/category.service';
 import { EnumsService } from '../../../data-access/enums/enums.service';
-import { Product, VatRate } from '../../../data-access/products/products.model';
+import {
+  CreateProductRequest,
+  Product,
+  VatRate,
+} from '../../../data-access/products/products.model';
 import { ProductsService } from '../../../data-access/products/products.service';
 import { Select } from '../../../shared/ui/controls/select/select';
 import { SelectOption } from '../../../shared/ui/controls/select/select.model';
 import { TextField } from '../../../shared/ui/controls/text-field/text-field';
 import { Textarea } from '../../../shared/ui/controls/textarea/textarea';
 import { DialogHeader } from '../../../shared/ui/dialog-header/dialog-header';
+import { Icon } from '../../../shared/ui/icon/icon';
 import { Message } from '../../../shared/ui/message/message';
 import { pick } from '../../../shared/utils/helpers/pick';
 import { ConfirmService } from '../../../shared/utils/services/confirm.service';
@@ -45,6 +50,8 @@ const DEFAULT_FORM_MODEL: AddProductFormModel = {
     ButtonDirective,
     RippleModule,
     Message,
+    RouterLink,
+    Icon,
   ],
   selector: 'app-add-product-dialog',
   styleUrl: './add-product-dialog.scss',
@@ -90,7 +97,7 @@ export class AddProductDialog {
         try {
           const product = this.product();
 
-          const payload = { vatRate, ...request };
+          const payload: CreateProductRequest = { vatRate, ...request };
 
           const data = await firstValueFrom(
             product

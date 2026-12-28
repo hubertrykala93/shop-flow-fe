@@ -39,18 +39,36 @@
 
   <ui-message severity="info" icon="pi pi-info-circle">
     <p>
-      After creating the product, you'll go to the product edit page to add variants (SKU, price,
-      stock) and images. You can publish the product once it has at least one active variant.
+      @if (product()) {
+        Edit variants, prices, stock and images on the product page. You can change the status from
+        the ⋮ menu in the list or on the product page.
+      } @else {
+        After creating the product, you'll go to the product edit page to add variants (SKU, price,
+        stock) and images. You can publish the product once it has at least one active variant.
+      }
     </p>
   </ui-message>
 
-  <div class="add-product-dialog__buttons">
-    <button pButton pRipple class="secondary-button" type="button" (click)="close()">
-      <span>Cancel</span>
+  <div class="add-product-dialog__buttons-container">
+    <button
+      pButton
+      pRipple
+      class="tertiary-button"
+      type="button"
+      [routerLink]="['/admin/products', product()?.id]"
+    >
+      <span>Variants and Images</span>
+      <ui-icon icon="pi pi-arrow-right" />
     </button>
 
-    <button pButton pRipple class="primary-button" type="submit">
-      <span>{{ product() ? 'Save Changes' : 'Create and Add Variants' }}</span>
-    </button>
+    <div class="add-product-dialog__buttons">
+      <button pButton pRipple class="secondary-button" type="button" (click)="close()">
+        <span>Cancel</span>
+      </button>
+
+      <button pButton pRipple class="primary-button" type="submit">
+        <span>{{ product() ? 'Save Changes' : 'Create and Add Variants' }}</span>
+      </button>
+    </div>
   </div>
 </form>

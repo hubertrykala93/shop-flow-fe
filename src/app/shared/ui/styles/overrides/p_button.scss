@@ -31,3 +31,20 @@
     font-weight: var(--font-weight-semibold);
   }
 }
+
+.p-button.tertiary-button {
+  background: white;
+  border: none;
+  color: var(--color-primary);
+
+  &:not(:disabled):hover {
+    background: var(--color-indigo-50);
+    border: none;
+    color: var(--color-primary);
+  }
+
+  ui-icon i {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+}
