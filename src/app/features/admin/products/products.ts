@@ -13,13 +13,13 @@ import { AdminCategoriesService } from '../../../data-access/categories/admin-ca
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../../data-access/common/page.const';
 import { PageableData } from '../../../data-access/common/page.model';
 import { EnumsService } from '../../../data-access/enums/enums.service';
+import { AdminProductsService } from '../../../data-access/products/admin-products.service';
 import {
   AdminProductFilter,
   AdminProductSummary,
   Product,
   ProductStatus,
 } from '../../../data-access/products/products.model';
-import { AdminProductsService } from '../../../data-access/products/admin-products.service';
 import { AdminStatisticsService } from '../../../data-access/statistics/admin-statistics.service';
 import { Badge } from '../../../shared/ui/badge/badge';
 import { Checkbox } from '../../../shared/ui/controls/checkbox/checkbox';
@@ -34,9 +34,9 @@ import { TableAction } from '../../../shared/ui/table/table-action.model';
 import { DEFAULT_DIALOG_CONFIG } from '../../../shared/utils/constants/dialog.const';
 import { EnumToLabelPipe } from '../../../shared/utils/pipes/enum-to-label-pipe';
 import { ToastService } from '../../../shared/utils/services/toast.service';
-import { ProductFormDialog } from './product-form-dialog/product-form-dialog';
 import { ArchiveProductDialog } from './archive-product-dialog/archive-product-dialog';
 import { DeleteProductDialog } from './delete-product-dialog/delete-product-dialog';
+import { ProductFormDialog } from './product-form-dialog/product-form-dialog';
 import { STATUS_BADGE_VARIANTS, STOCK_LEVEL_BADGE_VARIANTS } from './products.const';
 
 const PRODUCT_FILTER_DEFAULTS: AdminProductFilter = {
@@ -293,7 +293,7 @@ export default class Products {
     dialogRef.onClose
       .pipe(
         filter(Boolean),
-        switchMap(() => this.adminProductsService.archive(product.id).pipe()),
+        switchMap(() => this.adminProductsService.archive(product.id)),
         tap(() => {
           this.reload();
           this.toastService.notify(
