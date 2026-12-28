@@ -4,25 +4,25 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { generateHttpParams } from '../../shared/utils/helpers/generate-http-params';
 import { Page } from '../common/page.model';
-import { AdminProductSummary, CreateProductRequest, Product, ProductQuery } from './products.model';
+import { AdminProductQuery, AdminProductSummary, Product, ProductRequest } from './products.model';
 
 @Injectable({ providedIn: 'root' })
-export class ProductsService {
+export class AdminProductsService {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl = `${environment.apiUrl}/admin/products`;
 
-  public getProducts(query: ProductQuery): Observable<Page<AdminProductSummary>> {
+  public getAll(query: AdminProductQuery): Observable<Page<AdminProductSummary>> {
     const params = generateHttpParams(query);
 
     return this.http.get<Page<AdminProductSummary>>(this.apiUrl, { params });
   }
 
-  public createProduct(request: CreateProductRequest): Observable<Product> {
+  public create(request: ProductRequest): Observable<Product> {
     return this.http.post<Product>(this.apiUrl, request);
   }
 
-  public updateProduct(id: string, request: CreateProductRequest): Observable<Product> {
+  public update(id: string, request: ProductRequest): Observable<Product> {
     return this.http.put<Product>(`${this.apiUrl}/${id}`, request);
   }
 

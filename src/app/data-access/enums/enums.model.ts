@@ -1,12 +1,12 @@
-import { ProductStatus, ProductStockVariant, VatRate } from '../products/products.model';
+import { ProductStatus, StockLevel, VatRate } from '../products/products.model';
 
 export interface EnumOption<T> {
   value: T;
   label: string;
 }
 
-export interface EnumResponse {
+export interface Enums {
   productStatuses: EnumOption<ProductStatus>[];
   vatRates: EnumOption<VatRate>[];
-  productStockVariants: EnumOption<ProductStockVariant>[];
+  stockLevels: EnumOption<StockLevel>[];
 }

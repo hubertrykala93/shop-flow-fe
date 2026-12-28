@@ -5,28 +5,24 @@ import { ButtonDirective } from 'primeng/button';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { firstValueFrom } from 'rxjs';
-import { CategoryService } from '../../../data-access/category/category.service';
-import { EnumsService } from '../../../data-access/enums/enums.service';
-import {
-  CreateProductRequest,
-  Product,
-  VatRate,
-} from '../../../data-access/products/products.model';
-import { ProductsService } from '../../../data-access/products/products.service';
-import { Badge } from '../../../shared/ui/badge/badge';
-import { Select } from '../../../shared/ui/controls/select/select';
-import { SelectOption } from '../../../shared/ui/controls/select/select.model';
-import { TextField } from '../../../shared/ui/controls/text-field/text-field';
-import { Textarea } from '../../../shared/ui/controls/textarea/textarea';
-import { DialogHeader } from '../../../shared/ui/dialog-header/dialog-header';
-import { Icon } from '../../../shared/ui/icon/icon';
-import { Message } from '../../../shared/ui/message/message';
-import { pick } from '../../../shared/utils/helpers/pick';
-import { EnumToLabelPipe } from '../../../shared/utils/pipes/enum-to-label-pipe';
-import { ConfirmService } from '../../../shared/utils/services/confirm.service';
+import { AdminCategoriesService } from '../../../../data-access/categories/admin-categories.service';
+import { EnumsService } from '../../../../data-access/enums/enums.service';
+import { Product, ProductRequest, VatRate } from '../../../../data-access/products/products.model';
+import { AdminProductsService } from '../../../../data-access/products/admin-products.service';
+import { Badge } from '../../../../shared/ui/badge/badge';
+import { Select } from '../../../../shared/ui/controls/select/select';
+import { SelectOption } from '../../../../shared/ui/controls/select/select.model';
+import { TextField } from '../../../../shared/ui/controls/text-field/text-field';
+import { Textarea } from '../../../../shared/ui/controls/textarea/textarea';
+import { DialogHeader } from '../../../../shared/ui/dialog-header/dialog-header';
+import { Icon } from '../../../../shared/ui/icon/icon';
+import { Message } from '../../../../shared/ui/message/message';
+import { pick } from '../../../../shared/utils/helpers/pick';
+import { EnumToLabelPipe } from '../../../../shared/utils/pipes/enum-to-label-pipe';
+import { ConfirmService } from '../../../../shared/utils/services/confirm.service';
 import { STATUS_BADGE_VARIANTS } from '../products.const';
 
-interface AddProductFormModel {
+interface ProductFormModel {
   name: string;
   brand: string;
   categoryId: string;
@@ -34,7 +30,7 @@ interface AddProductFormModel {
   description: string;
 }
 
-const DEFAULT_FORM_MODEL: AddProductFormModel = {
+const DEFAULT_FORM_MODEL: ProductFormModel = {
   name: '',
   brand: '',
   categoryId: '',
@@ -58,13 +54,13 @@ const DEFAULT_FORM_MODEL: AddProductFormModel = {
     Badge,
     EnumToLabelPipe,
   ],
-  selector: 'app-add-product-dialog',
-  styleUrl: './add-product-dialog.scss',
-  templateUrl: './add-product-dialog.html',
+  selector: 'app-product-form-dialog',
+  styleUrl: './product-form-dialog.scss',
+  templateUrl: './product-form-dialog.html',
 })
-export class AddProductDialog {
-  private readonly productsService = inject(ProductsService);
-  private readonly categoryService = inject(CategoryService);
+export class ProductFormDialog {
+  private readonly adminProductsService = inject(AdminProductsService);
+  private readonly adminCategoriesService = inject(AdminCategoriesService);
   private readonly enumsService = inject(EnumsService);
   private readonly confirmService = inject(ConfirmService);
   private readonly dialogRef = inject(DynamicDialogRef);
@@ -80,13 +76,13 @@ export class AddProductDialog {
     return product ? product.name : 'The product will be created as a draft.';
   });
 
-  private readonly formModel = linkedSignal<Product | undefined, AddProductFormModel>({
+  private readonly formModel = linkedSignal<Product | undefined, ProductFormModel>({
     source: this.product,
     computation: (product) =>
       pick(product && { ...product, categoryId: product.category.id }, DEFAULT_FORM_MODEL),
   });
 
-  private readonly schema = schema<AddProductFormModel>((path) => {
+  private readonly schema = schema<ProductFormModel>((path) => {
     required(path.name);
     required(path.brand);
     required(path.categoryId);
@@ -109,12 +105,12 @@ export class AddProductDialog {
         try {
           const product = this.product();
 
-          const payload: CreateProductRequest = { vatRate, ...request };
+          const payload: ProductRequest = { vatRate, ...request };
 
           const data = await firstValueFrom(
             product
-              ? this.productsService.updateProduct(product.id, payload)
-              : this.productsService.createProduct(payload),
+              ? this.adminProductsService.update(product.id, payload)
+              : this.adminProductsService.create(payload),
           );
 
           this.closeDialog(data);
@@ -128,7 +124,7 @@ export class AddProductDialog {
   });
 
   protected readonly categoriesOptions = computed<SelectOption<string>[]>(() =>
-    this.categoryService.categories().flatMap((category) => [
+    this.adminCategoriesService.categories().flatMap((category) => [
       {
         label: category.name,
         value: category.id,

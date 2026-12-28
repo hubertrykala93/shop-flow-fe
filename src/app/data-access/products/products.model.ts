@@ -1,4 +1,4 @@
-import { Category } from '../category/category.model';
+import { Category } from '../categories/category.model';
 import { Auditable } from '../common/auditable.model';
 import { PageableData } from '../common/page.model';
 
@@ -36,7 +36,7 @@ export interface AdminProductSummary extends Product {
   stock: number;
   variantsCount: number;
   imageUrl: string;
-  stockVariant: ProductStockVariant;
+  stockLevel: StockLevel;
 }
 
 export enum ProductStatus {
@@ -53,22 +53,22 @@ export enum VatRate {
   ZW = 'ZW',
 }
 
-export enum ProductStockVariant {
+export enum StockLevel {
   OUT_OF_STOCK = 'OUT_OF_STOCK',
   LOW = 'LOW',
   IN_STOCK = 'IN_STOCK',
 }
 
-export interface ProductFilter {
+export interface AdminProductFilter {
   search: string;
   status: ProductStatus | null;
   categoryId: string | null;
   lowStock: boolean;
 }
 
-export interface ProductQuery extends ProductFilter, PageableData {}
+export interface AdminProductQuery extends AdminProductFilter, PageableData {}
 
-export interface CreateProductRequest {
+export interface ProductRequest {
   name: string;
   description: string;
   brand: string;

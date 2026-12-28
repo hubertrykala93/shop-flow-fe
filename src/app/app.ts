@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { ConfirmDialog } from 'primeng/confirmdialog';
 import { ToastModule } from 'primeng/toast';
 import { sidebarConfig } from './app.const';
-import { AdminStatsService } from './data-access/statistics/admin-stats.service';
+import { AdminStatisticsService } from './data-access/statistics/admin-statistics.service';
 import { Header } from './shared/ui/header/header';
 import { Loading } from './shared/ui/loading/loading';
 import { Sidebar } from './shared/ui/sidebar/sidebar';
@@ -15,9 +15,9 @@ import { Sidebar } from './shared/ui/sidebar/sidebar';
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly adminStatsService = inject(AdminStatsService);
+  private readonly adminStatisticsService = inject(AdminStatisticsService);
 
   protected readonly sidebarConfig = computed(() =>
-    sidebarConfig(this.adminStatsService.statistics()),
+    sidebarConfig(this.adminStatisticsService.statistics()),
   );
 }

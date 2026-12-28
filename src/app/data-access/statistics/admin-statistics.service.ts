@@ -4,7 +4,7 @@ import { environment } from '../../environments/environment';
 import { AdminStatistics } from './admin-statistics.model';
 
 @Injectable({ providedIn: 'root' })
-export class AdminStatsService {
+export class AdminStatisticsService {
   private readonly apiUrl = environment.apiUrl;
 
   private readonly statisticsResource = httpResource<AdminStatistics>(

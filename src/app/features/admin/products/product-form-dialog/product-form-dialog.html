@@ -13,14 +13,14 @@
 </ui-dialog-header>
 
 <form [formRoot]="form">
-  <div class="add-product-dialog__form">
+  <div class="product-form-dialog__form">
     <ui-text-field
       label="Name"
       placeholder="e.g. Sonaro Q900 Wireless Headphones"
       [formField]="form.name"
     />
 
-    <div class="add-product-dialog__row">
+    <div class="product-form-dialog__row">
       <ui-text-field label="Brand" placeholder="e.g. Sonaro" [formField]="form.brand" />
 
       <ui-select
@@ -57,7 +57,7 @@
     </p>
   </ui-message>
 
-  <div class="add-product-dialog__buttons-container">
+  <div class="product-form-dialog__buttons-container">
     <button
       pButton
       pRipple
@@ -69,7 +69,7 @@
       <ui-icon icon="pi pi-arrow-right" />
     </button>
 
-    <div class="add-product-dialog__buttons">
+    <div class="product-form-dialog__buttons">
       <button pButton pRipple class="secondary-button" type="button" (click)="close()">
         <span>Cancel</span>
       </button>

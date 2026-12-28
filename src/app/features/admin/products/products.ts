@@ -9,49 +9,41 @@ import { RippleModule } from 'primeng/ripple';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { EMPTY, filter, Observable, switchMap, tap } from 'rxjs';
-import { CategoryService } from '../../data-access/category/category.service';
-import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../data-access/common/page.const';
-import { PageableData } from '../../data-access/common/page.model';
-import { EnumsService } from '../../data-access/enums/enums.service';
+import { AdminCategoriesService } from '../../../data-access/categories/admin-categories.service';
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../../data-access/common/page.const';
+import { PageableData } from '../../../data-access/common/page.model';
+import { EnumsService } from '../../../data-access/enums/enums.service';
 import {
+  AdminProductFilter,
   AdminProductSummary,
-  ProductFilter,
+  Product,
   ProductStatus,
-  ProductStockVariant,
-} from '../../data-access/products/products.model';
-import { ProductsService } from '../../data-access/products/products.service';
-import { AdminStatsService } from '../../data-access/statistics/admin-stats.service';
-import { Badge } from '../../shared/ui/badge/badge';
-import { Checkbox } from '../../shared/ui/controls/checkbox/checkbox';
-import { Select } from '../../shared/ui/controls/select/select';
-import { SelectOption } from '../../shared/ui/controls/select/select.model';
-import { TextField } from '../../shared/ui/controls/text-field/text-field';
-import { Icon } from '../../shared/ui/icon/icon';
-import { Menu } from '../../shared/ui/menu/menu';
-import { ActionMenuGroup } from '../../shared/ui/menu/menu.model';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
-import { TableAction } from '../../shared/ui/table/table-action.model';
-import { DEFAULT_DIALOG_CONFIG } from '../../shared/utils/constants/dialog.const';
-import { EnumToLabelPipe } from '../../shared/utils/pipes/enum-to-label-pipe';
-import { ToastService } from '../../shared/utils/services/toast.service';
-import { Product } from './../../data-access/products/products.model';
-import { BadgeVariant } from './../../shared/ui/badge/badge.model';
-import { AddProductDialog } from './add-product-dialog/add-product-dialog';
+} from '../../../data-access/products/products.model';
+import { AdminProductsService } from '../../../data-access/products/admin-products.service';
+import { AdminStatisticsService } from '../../../data-access/statistics/admin-statistics.service';
+import { Badge } from '../../../shared/ui/badge/badge';
+import { Checkbox } from '../../../shared/ui/controls/checkbox/checkbox';
+import { Select } from '../../../shared/ui/controls/select/select';
+import { SelectOption } from '../../../shared/ui/controls/select/select.model';
+import { TextField } from '../../../shared/ui/controls/text-field/text-field';
+import { Icon } from '../../../shared/ui/icon/icon';
+import { Menu } from '../../../shared/ui/menu/menu';
+import { ActionMenuGroup } from '../../../shared/ui/menu/menu.model';
+import { PageHeader } from '../../../shared/ui/page-header/page-header';
+import { TableAction } from '../../../shared/ui/table/table-action.model';
+import { DEFAULT_DIALOG_CONFIG } from '../../../shared/utils/constants/dialog.const';
+import { EnumToLabelPipe } from '../../../shared/utils/pipes/enum-to-label-pipe';
+import { ToastService } from '../../../shared/utils/services/toast.service';
+import { ProductFormDialog } from './product-form-dialog/product-form-dialog';
 import { ArchiveProductDialog } from './archive-product-dialog/archive-product-dialog';
 import { DeleteProductDialog } from './delete-product-dialog/delete-product-dialog';
-import { STATUS_BADGE_VARIANTS } from './products.const';
+import { STATUS_BADGE_VARIANTS, STOCK_LEVEL_BADGE_VARIANTS } from './products.const';
 
-const PRODUCT_FILTER_DEFAULTS: ProductFilter = {
+const PRODUCT_FILTER_DEFAULTS: AdminProductFilter = {
   search: '',
   status: null,
   categoryId: null,
   lowStock: false,
-};
-
-const STOCK_BADGE_VARIANTS: Record<ProductStockVariant, BadgeVariant> = {
-  [ProductStockVariant.OUT_OF_STOCK]: 'danger',
-  [ProductStockVariant.LOW]: 'warning',
-  [ProductStockVariant.IN_STOCK]: 'neutral',
 };
 
 @Component({
@@ -79,17 +71,17 @@ const STOCK_BADGE_VARIANTS: Record<ProductStockVariant, BadgeVariant> = {
   templateUrl: './products.html',
 })
 export default class Products {
-  protected readonly adminStatsService = inject(AdminStatsService);
-  private readonly categoryService = inject(CategoryService);
+  protected readonly adminStatisticsService = inject(AdminStatisticsService);
+  private readonly adminCategoriesService = inject(AdminCategoriesService);
   private readonly enumsService = inject(EnumsService);
-  private readonly productsService = inject(ProductsService);
+  private readonly adminProductsService = inject(AdminProductsService);
   private readonly dialogService = inject(DialogService);
   private readonly toastService = inject(ToastService);
 
   protected readonly productsResource = rxResource({
     params: () => ({ pageableData: this.pageableData(), filters: this.appliedFilters() }),
     stream: ({ params }) =>
-      this.productsService.getProducts({
+      this.adminProductsService.getAll({
         ...params.pageableData,
         ...params.filters,
       }),
@@ -101,7 +93,7 @@ export default class Products {
   protected readonly products = computed(() =>
     this.productsResource.value().content.map((product) => ({
       ...product,
-      stockBadgeVariant: STOCK_BADGE_VARIANTS[product.stockVariant],
+      stockBadgeVariant: STOCK_LEVEL_BADGE_VARIANTS[product.stockLevel],
       statusBadgeVariant: STATUS_BADGE_VARIANTS[product.status],
       statusMenu: [
         {
@@ -147,7 +139,7 @@ export default class Products {
     })),
   );
 
-  protected readonly statistics = computed(() => this.adminStatsService.statistics());
+  protected readonly statistics = computed(() => this.adminStatisticsService.statistics());
 
   protected readonly selectedProducts = signal<AdminProductSummary[]>([]);
 
@@ -156,7 +148,7 @@ export default class Products {
     size: DEFAULT_PAGE_SIZE,
   });
 
-  private readonly appliedFilters = signal<ProductFilter>(PRODUCT_FILTER_DEFAULTS);
+  private readonly appliedFilters = signal<AdminProductFilter>(PRODUCT_FILTER_DEFAULTS);
 
   protected readonly form = form(
     linkedSignal(() => this.appliedFilters()),
@@ -179,7 +171,7 @@ export default class Products {
   );
 
   protected readonly categories = computed<SelectOption<string>[]>(() =>
-    this.categoryService.categories().flatMap((category) => [
+    this.adminCategoriesService.categories().flatMap((category) => [
       {
         label: category.name,
         value: category.id,
@@ -217,7 +209,7 @@ export default class Products {
   }
 
   private openDialog(product?: Product): Observable<Product | null> {
-    const dialogRef = this.dialogService.open(AddProductDialog, {
+    const dialogRef = this.dialogService.open(ProductFormDialog, {
       ...DEFAULT_DIALOG_CONFIG,
       inputValues: { product },
       style: { width: '49.875rem' },
@@ -246,7 +238,7 @@ export default class Products {
     dialogRef.onClose
       .pipe(
         filter(Boolean),
-        switchMap(() => this.productsService.delete(product.id)),
+        switchMap(() => this.adminProductsService.delete(product.id)),
         tap(() => {
           this.reload();
           this.toastService.notify(
@@ -259,7 +251,7 @@ export default class Products {
   }
 
   private publishProduct(product: Product): void {
-    this.productsService
+    this.adminProductsService
       .publish(product.id)
       .pipe(
         tap(() => {
@@ -274,7 +266,7 @@ export default class Products {
   }
 
   private moveToDraft(product: Product): void {
-    this.productsService
+    this.adminProductsService
       .draft(product.id)
       .pipe(
         tap(() => {
@@ -301,7 +293,7 @@ export default class Products {
     dialogRef.onClose
       .pipe(
         filter(Boolean),
-        switchMap(() => this.productsService.archive(product.id).pipe()),
+        switchMap(() => this.adminProductsService.archive(product.id).pipe()),
         tap(() => {
           this.reload();
           this.toastService.notify(
@@ -315,6 +307,6 @@ export default class Products {
 
   private reload(): void {
     this.productsResource.reload();
-    this.adminStatsService.reloadStatistics();
+    this.adminStatisticsService.reloadStatistics();
   }
 }
