@@ -1,0 +1,18 @@
+.archive-product-dialog {
+  &__paragraph-one {
+    color: var(--color-slate-600);
+    padding-bottom: 1.25rem;
+  }
+
+  &__paragraph-two {
+    color: var(--color-slate-500);
+  }
+
+  &__buttons {
+    display: flex;
+    padding-top: 1.4rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}

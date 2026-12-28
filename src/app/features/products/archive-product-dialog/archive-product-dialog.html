@@ -1,0 +1,26 @@
+<ui-dialog-header
+  icon="pi pi-inbox"
+  subtitle="The product will be marked as archived."
+  variant="warning"
+  [title]="`Archive product ${product().name}?`"
+  (closeRequested)="dialogRef.close(null)"
+/>
+
+<p class="archive-product-dialog__paragraph-one text-body-sm">
+  The product will be removed from the store and can no longer be added to the cart. It will stay in
+  the admin panel with the "Archived" status, and order history will remain unchanged.
+</p>
+
+<p class="archive-product-dialog__paragraph-two text-xs">
+  You can restore it as a draft or publish it again later.
+</p>
+
+<div class="archive-product-dialog__buttons">
+  <button pButton pRipple class="secondary-button" (click)="dialogRef.close(null)">
+    <span>Cancel</span>
+  </button>
+
+  <button pButton pRipple class="warning-button" (click)="dialogRef.close(true)">
+    <span>Archive</span>
+  </button>
+</div>

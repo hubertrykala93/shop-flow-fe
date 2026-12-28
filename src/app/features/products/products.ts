@@ -8,14 +8,13 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { RippleModule } from 'primeng/ripple';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
-import { EMPTY, filter, Observable, tap } from 'rxjs';
+import { EMPTY, filter, Observable, switchMap, tap } from 'rxjs';
 import { CategoryService } from '../../data-access/category/category.service';
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../../data-access/common/page.const';
 import { PageableData } from '../../data-access/common/page.model';
 import { EnumsService } from '../../data-access/enums/enums.service';
 import {
   AdminProductSummary,
-  Product,
   ProductFilter,
   ProductStatus,
   ProductStockVariant,
@@ -31,11 +30,15 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { Menu } from '../../shared/ui/menu/menu';
 import { ActionMenuGroup } from '../../shared/ui/menu/menu.model';
 import { TableAction } from '../../shared/ui/table/table-action.model';
+import { DEFAULT_DIALOG_CONFIG } from '../../shared/utils/constants/dialog.const';
 import { EnumToLabelPipe } from '../../shared/utils/pipes/enum-to-label-pipe';
-import { ConfirmService } from '../../shared/utils/services/confirm.service';
 import { ToastService } from '../../shared/utils/services/toast.service';
+import { Product } from './../../data-access/products/products.model';
 import { BadgeVariant } from './../../shared/ui/badge/badge.model';
 import { AddProductDialog } from './add-product-dialog/add-product-dialog';
+import { ArchiveProductDialog } from './archive-product-dialog/archive-product-dialog';
+import { DeleteProductDialog } from './delete-product-dialog/delete-product-dialog';
+import { STATUS_BADGE_VARIANTS } from './products.const';
 
 const PRODUCT_FILTER_DEFAULTS: ProductFilter = {
   search: '',
@@ -48,12 +51,6 @@ const STOCK_BADGE_VARIANTS: Record<ProductStockVariant, BadgeVariant> = {
   [ProductStockVariant.OUT_OF_STOCK]: 'danger',
   [ProductStockVariant.LOW]: 'warning',
   [ProductStockVariant.IN_STOCK]: 'neutral',
-};
-
-const STATUS_BADGE_VARIANTS: Record<ProductStatus, BadgeVariant> = {
-  [ProductStatus.ACTIVE]: 'success',
-  [ProductStatus.DRAFT]: 'neutral',
-  [ProductStatus.ARCHIVED]: 'danger',
 };
 
 @Component({
@@ -86,7 +83,6 @@ export default class Products {
   private readonly productsService = inject(ProductsService);
   private readonly dialogService = inject(DialogService);
   private readonly toastService = inject(ToastService);
-  private readonly confirmService = inject(ConfirmService);
 
   protected readonly productsResource = rxResource({
     params: () => ({ pageableData: this.pageableData(), filters: this.appliedFilters() }),
@@ -214,19 +210,14 @@ export default class Products {
     this.openDialog().subscribe();
   }
 
-  protected editProduct(row: Product): void {
-    this.openDialog(row).subscribe();
+  protected editProduct(product: Product): void {
+    this.openDialog(product).subscribe();
   }
 
   private openDialog(product?: Product): Observable<Product | null> {
     const dialogRef = this.dialogService.open(AddProductDialog, {
-      showHeader: false,
-      modal: true,
-      inputValues: {
-        product,
-      },
-      closable: false,
-      closeOnEscape: false,
+      ...DEFAULT_DIALOG_CONFIG,
+      inputValues: { product },
       style: { width: '49.875rem' },
     });
 
@@ -240,31 +231,24 @@ export default class Products {
     );
   }
 
-  private deleteProduct(row: Product): void {
-    this.confirmService.deleteProduct(row.name, () => {
-      this.productsService
-        .delete(row.id)
-        .pipe(
-          tap(() => {
-            this.reload();
-            this.toastService.notify(
-              `Product ${row.name} has been successfully deleted.`,
-              'success',
-            );
-          }),
-        )
-        .subscribe();
+  private deleteProduct(product: Product): void {
+    const dialogRef = this.dialogService.open(DeleteProductDialog, {
+      ...DEFAULT_DIALOG_CONFIG,
+      inputValues: { product },
     });
-  }
 
-  private publishProduct(row: Product): void {
-    this.productsService
-      .publish(row.id)
+    if (dialogRef === null) {
+      return;
+    }
+
+    dialogRef.onClose
       .pipe(
+        filter(Boolean),
+        switchMap(() => this.productsService.delete(product.id)),
         tap(() => {
           this.reload();
           this.toastService.notify(
-            `Product ${row.name} has been published successfully.`,
+            `Product ${product.name} has been successfully deleted.`,
             'success',
           );
         }),
@@ -272,14 +256,14 @@ export default class Products {
       .subscribe();
   }
 
-  private moveToDraft(row: Product): void {
+  private publishProduct(product: Product): void {
     this.productsService
-      .draft(row.id)
+      .publish(product.id)
       .pipe(
         tap(() => {
           this.reload();
           this.toastService.notify(
-            `Product ${row.name} has been moved to draft successfully.`,
+            `Product ${product.name} has been published successfully.`,
             'success',
           );
         }),
@@ -287,21 +271,44 @@ export default class Products {
       .subscribe();
   }
 
-  private archiveProduct(row: Product): void {
-    this.confirmService.archiveProduct(row.name, () => {
-      this.productsService
-        .archive(row.id)
-        .pipe(
-          tap(() => {
-            this.reload();
-            this.toastService.notify(
-              `Product ${row.name} has been archived successfully.`,
-              'success',
-            );
-          }),
-        )
-        .subscribe();
+  private moveToDraft(product: Product): void {
+    this.productsService
+      .draft(product.id)
+      .pipe(
+        tap(() => {
+          this.reload();
+          this.toastService.notify(
+            `Product ${product.name} has been moved to draft successfully.`,
+            'success',
+          );
+        }),
+      )
+      .subscribe();
+  }
+
+  private archiveProduct(product: Product): void {
+    const dialogRef = this.dialogService.open(ArchiveProductDialog, {
+      ...DEFAULT_DIALOG_CONFIG,
+      inputValues: { product },
     });
+
+    if (dialogRef === null) {
+      return;
+    }
+
+    dialogRef.onClose
+      .pipe(
+        filter(Boolean),
+        switchMap(() => this.productsService.archive(product.id).pipe()),
+        tap(() => {
+          this.reload();
+          this.toastService.notify(
+            `Product ${product.name} has been archived successfully.`,
+            'success',
+          );
+        }),
+      )
+      .subscribe();
   }
 
   private reload(): void {

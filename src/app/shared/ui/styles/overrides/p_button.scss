@@ -48,3 +48,14 @@
     font-weight: var(--font-weight-semibold);
   }
 }
+
+.p-button.warning-button {
+  background: var(--color-orange-700);
+  border: none;
+  color: white;
+
+  &:not(:disabled):hover {
+    background: color-mix(in srgb, var(--color-orange-700) 85%, black);
+    border: none;
+  }
+}

@@ -1,0 +1,25 @@
+<ui-dialog-header
+  icon="pi pi-trash"
+  subtitle="This action cannot be undone."
+  variant="danger"
+  [title]="`Delete product ${product().name}?`"
+  (closeRequested)="dialogRef.close(null)"
+/>
+
+<p class="delete-product-dialog__paragraph-one text-body-sm">
+  The product will be permanently deleted together with its variants and images.
+</p>
+
+<p class="delete-product-dialog__paragraph-two text-xs">
+  Only draft products can be deleted. To hide a published product, archive it instead.
+</p>
+
+<div class="delete-product-dialog__buttons">
+  <button pButton pRipple type="button" class="secondary-button" (click)="dialogRef.close(null)">
+    <span>Cancel</span>
+  </button>
+
+  <button pButton pRipple type="button" class="p-button-danger" (click)="dialogRef.close(true)">
+    <span>Delete</span>
+  </button>
+</div>
